@@ -40,7 +40,7 @@
         "src" :"src/images/screenshots/wide-1280x720.png",
         "sizes": "1280x720",
         "type": "image/png",
-         "form_factor": "wide"
+        "form_factor": "wide"
         },
         {
         "src" :"src/images/screenshots/narrow-720x1280.png",

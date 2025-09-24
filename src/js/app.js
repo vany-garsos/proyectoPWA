@@ -3,6 +3,9 @@ let modalPost;
 let btnShowPost;
 let btnCancelPost;
 let addPost;
+let installPrompt = null;
+let installButton = document.getElementById('banner-install');
+
 
 // Funciones
 //cuando se cargue todo el DOM
@@ -24,6 +27,12 @@ window.addEventListener("load", async() => {
   }
 });
 
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.removeAttribute("hidden");
+});
+
 const ShowPostModal = () => {
     main.style.display = 'none';
     modalPost.style.display = 'block';
@@ -38,3 +47,12 @@ const hidePostModal = () =>{
     modalPost.style.display = 'none';
     modalPost.style.transform = 'translateY(100vh)';
 }
+
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) {
+    return;
+  }
+  const result = await installPrompt.prompt();
+  installPrompt = null;
+  installButton.setAttribute("hidden", "");
+});
